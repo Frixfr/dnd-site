@@ -1,0 +1,74 @@
+{
+  "1766769534975grlam3yrx": {
+    "id": "1766769534975grlam3yrx",
+    "name": "gay",
+    "gender": "male",
+    "avatarColor": "#7209b7",
+    "stats": {
+      "str": 14,
+      "dex": 8,
+      "con": 9,
+      "int": 14,
+      "wis": 8,
+      "cha": 15
+    },
+    "hp": 20,
+    "maxHp": 20,
+    "armor": 10,
+    "inventory": [
+      {
+        "id": "potion_health_1766769534975",
+        "name": "Зелье здоровья",
+        "description": "Восстанавливает 10 HP",
+        "isConsumable": true,
+        "effect": {
+          "hp": 10
+        },
+        "quantity": 2
+      },
+      {
+        "id": "potion_mana_1766769534975",
+        "name": "Зелье маны",
+        "description": "Восстанавливает ману",
+        "isConsumable": true,
+        "effect": {
+          "mana": 10
+        },
+        "quantity": 1
+      }
+    ],
+    "abilities": [
+      {
+        "id": "attack_1766769534975",
+        "name": "Мощный удар",
+        "description": "Наносит урон противнику",
+        "cooldownCurrent": 0,
+        "cooldownTotal": 2,
+        "effect": "Наносит 1d8+2 урона"
+      },
+      {
+        "id": "heal_1766769534975",
+        "name": "Лечение",
+        "description": "Лечит 1d6+2 HP",
+        "cooldownCurrent": 0,
+        "cooldownTotal": 3,
+        "effect": "Восстанавливает 1d6+2 HP"
+      }
+    ],
+    "passives": [
+      {
+        "id": "passive_1766769534975",
+        "name": "Устойчивость",
+        "description": "+2 к броне",
+        "effect": "armor +2"
+      }
+    ],
+    "history": "История персонажа ещё не написана.",
+    "effects": [],
+    "restCount": 0,
+    "createdAt": "2025-12-26T17:18:54.975Z",
+    "lastUpdated": "2025-12-27T14:14:42.100Z",
+    "savedAt": "2025-12-27T14:14:42.100Z",
+    "savedBy": "admin"
+  }
+}

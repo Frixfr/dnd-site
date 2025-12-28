@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Game - Персонаж</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="player-header">
+            <div class="player-info">
+                <div class="avatar-container">
+                    <div id="playerAvatar" class="player-avatar"></div>
+                    <div class="online-status" id="onlineStatus">● Онлайн</div>
+                </div>
+                <div class="player-details">
+                    <h1 id="playerName">Игрок</h1>
+                    <div class="player-meta">
+                        <span class="player-gender" id="playerGender">♂</span>
+                        <span class="player-id">ID: <span id="playerIdShort">---</span></span>
+                    </div>
+                    <div class="player-stats">
+                        <div class="hp-display">
+                            <div class="hp-bar-container">
+                                <div class="hp-bar">
+                                    <div class="hp-fill" id="hpFill"></div>
+                                </div>
+                                <div class="hp-text">❤️ <span id="currentHP">20</span>/<span id="maxHP">20</span></div>
+                            </div>
+                        </div>
+                        <div class="armor-display">
+                            🛡️ <span id="armorValue">10</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button onclick="logout()" class="logout-btn">Выйти</button>
+        </header>
+        
+        <main class="player-main">
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="stats">📊 Характеристики</button>
+            <button class="tab-btn" data-tab="abilities">⚡ Способности</button>
+            <button class="tab-btn" data-tab="inventory">🎒 Инвентарь</button>
+            <button class="tab-btn" data-tab="passives">🛡️ Пассивки</button>
+            <button class="tab-btn" data-tab="effects">✨ Эффекты</button>
+            <button class="tab-btn" data-tab="history">📖 История</button>
+        </nav>
+        
+        <div class="tab-content">
+            <!-- Вкладка характеристик -->
+            <div id="stats" class="tab-pane active">
+                <div class="stats-section">
+                    <h3>Основные показатели</h3>
+                    <div class="main-stats">
+                        <div class="stat-card">
+                            <div class="stat-value">${currentPlayer.hp}</div>
+                            <div class="stat-label">Текущее HP</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${currentPlayer.maxHp}</div>
+                            <div class="stat-label">Макс. HP</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${currentPlayer.armor}</div>
+                            <div class="stat-label">Броня</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats-section">
+                    <h3>Характеристики</h3>
+                    <table class="stats-table">
+                        <tr><td>Сила (STR)</td><td id="stat-str">10</td></tr>
+                        <tr><td>Ловкость (DEX)</td><td id="stat-dex">10</td></tr>
+                        <tr><td>Телосложение (CON)</td><td id="stat-con">10</td></tr>
+                        <tr><td>Интеллект (INT)</td><td id="stat-int">10</td></tr>
+                        <tr><td>Мудрость (WIS)</td><td id="stat-wis">10</td></tr>
+                        <tr><td>Харизма (CHA)</td><td id="stat-cha">10</td></tr>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Вкладка способностей -->
+            <div id="abilities" class="tab-pane">
+                <div class="section-header">
+                    <h3>Способности</h3>
+                    <div class="cooldown-info">КД: Текущее / Общее</div>
+                </div>
+                <div id="abilitiesList" class="cards-grid">
+                    <!-- Сюда добавятся способности -->
+                </div>
+            </div>
+            
+            <!-- Вкладка инвентаря -->
+            <div id="inventory" class="tab-pane">
+                <div class="section-header">
+                    <h3>Инвентарь</h3>
+                    <div class="total-items">Всего предметов: <span id="totalItems">0</span></div>
+                </div>
+                <div id="inventoryList" class="cards-grid">
+                    <!-- Сюда добавятся предметы -->
+                </div>
+            </div>
+            
+            <!-- Вкладка пассивок -->
+            <div id="passives" class="tab-pane">
+                <div class="section-header">
+                    <h3>Пассивные способности</h3>
+                </div>
+                <div id="passivesList" class="cards-grid">
+                    <!-- Сюда добавятся пассивки -->
+                </div>
+            </div>
+
+            <!-- Вкладка эффектов -->
+            <div id="effects" class="tab-pane">
+                <div class="section-header">
+                    <h3>Активные эффекты</h3>
+                    <div class="effects-info">Всего: <span id="totalEffects">0</span></div>
+                </div>
+                <div id="effectsList" class="cards-grid">
+                    <!-- Сюда добавятся эффекты -->
+                </div>
+            </div>
+
+            <!-- Вкладка истории -->
+            <div id="history" class="tab-pane">
+                <div class="section-header">
+                    <h3>История персонажа</h3>
+                </div>
+                <div class="history-content">
+                    <div id="historyText" class="history-text">
+                        <!-- История будет загружена сюда -->
+                    </div>
+                    <div class="history-meta">
+                        <small>История написана Мастером</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    </div>
+    
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/game.js"></script>
+    <script>
+    function logout() {
+        localStorage.removeItem('isAdmin');
+        window.location.href = '/';
+    }
+    </script>
+</body>
+</html>

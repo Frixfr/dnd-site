@@ -1,0 +1,794 @@
+{
+  "players": [
+    {
+      "id": "1766769534975grlam3yrx",
+      "name": "фыа",
+      "gender": "male",
+      "history": "История персонажа ещё не написана.",
+      "avatar": "/images/avatars/male/warrior.png",
+      "avatarColor": "#7209b7",
+      "stats": {
+        "str": 14,
+        "dex": 8,
+        "con": 9,
+        "int": 14,
+        "wis": 8,
+        "cha": 15
+      },
+      "hp": 20,
+      "maxHp": 20,
+      "armor": 10,
+      "inventory": [
+        {
+          "id": "potion_health_1766769534975",
+          "name": "Зелье здоровья",
+          "description": "Восстанавливает 10 HP",
+          "isConsumable": true,
+          "effect": {
+            "hp": 10
+          },
+          "quantity": 2
+        },
+        {
+          "id": "potion_mana_1766769534975",
+          "name": "Зелье маны",
+          "description": "Восстанавливает ману",
+          "isConsumable": true,
+          "effect": {
+            "mana": 10
+          },
+          "quantity": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "attack_1766769534975",
+          "name": "Мощный удар",
+          "description": "Наносит урон противнику",
+          "cooldownCurrent": 0,
+          "cooldownTotal": 2,
+          "effect": "Наносит 1d8+2 урона"
+        },
+        {
+          "id": "heal_1766769534975",
+          "name": "Лечение",
+          "description": "Лечит 1d6+2 HP",
+          "cooldownCurrent": 0,
+          "cooldownTotal": 3,
+          "effect": "Восстанавливает 1d6+2 HP"
+        }
+      ],
+      "passives": [
+        {
+          "id": "passive_1766769534975",
+          "name": "Устойчивость",
+          "description": "+2 к броне",
+          "effect": "armor +2"
+        }
+      ],
+      "sessionId": null,
+      "createdAt": "2025-12-26T17:18:54.975Z",
+      "lastUpdated": "2025-12-27T14:14:55.279Z",
+      "restCount": 0
+    },
+    {
+      "id": "1766769553266mhn2w79vc",
+      "name": "Frixfr",
+      "gender": "male",
+      "history": "История персонажа ещё не написана.",
+      "avatar": "/images/avatars/male/warrior.png",
+      "avatarColor": "#3a86ff",
+      "stats": {
+        "str": 10,
+        "dex": 10,
+        "con": 10,
+        "int": 10,
+        "wis": 10,
+        "cha": 10
+      },
+      "hp": 50,
+      "maxHp": 50,
+      "armor": 10,
+      "inventory": [],
+      "abilities": [
+        {
+          "id": "attack_1766769553266",
+          "name": "Мощный удар",
+          "description": "Наносит урон противнику",
+          "cooldownCurrent": 0,
+          "cooldownTotal": 2,
+          "effect": "Наносит 1d8+2 урона"
+        },
+        {
+          "id": "heal_1766769553266",
+          "name": "Лечение",
+          "description": "Лечит 1d6+2 HP",
+          "cooldownCurrent": 0,
+          "cooldownTotal": 3,
+          "effect": "Восстанавливает 1d6+2 HP"
+        }
+      ],
+      "passives": [
+        {
+          "id": "passive_1766769553266",
+          "name": "Устойчивость",
+          "description": "+2 к броне",
+          "effect": "armor +2"
+        }
+      ],
+      "sessionId": null,
+      "createdAt": "2025-12-26T17:19:13.266Z",
+      "lastUpdated": "2025-12-28T13:48:00.998Z",
+      "restCount": 0
+    },
+    {
+      "id": "17668626938563y40ikor1",
+      "name": "Игрок1",
+      "gender": "male",
+      "history": "История персонажа ещё не написана.",
+      "avatar": "/images/avatars/male/warrior.png",
+      "avatarColor": "#560bad",
+      "stats": {
+        "str": 10,
+        "dex": 10,
+        "con": 10,
+        "int": 10,
+        "wis": 10,
+        "cha": 10
+      },
+      "hp": 20,
+      "maxHp": 20,
+      "armor": 10,
+      "inventory": [
+        {
+          "id": "potion_health_1766862693856",
+          "name": "Зелье здоровья",
+          "description": "Восстанавливает 10 HP",
+          "isConsumable": true,
+          "effect": {
+            "hp": 10
+          },
+          "quantity": 2
+        },
+        {
+          "id": "potion_mana_1766862693856",
+          "name": "Зелье маны",
+          "description": "Восстанавливает ману",
+          "isConsumable": true,
+          "effect": {
+            "mana": 10
+          },
+          "quantity": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "attack_1766862693856",
+          "name": "Мощный удар",
+          "description": "Наносит урон противнику",
+          "cooldownCurrent": 0,
+          "cooldownTotal": 2,
+          "effect": "Наносит 1d8+2 урона"
+        },
+        {
+          "id": "heal_1766862693856",
+          "name": "Лечение",
+          "description": "Лечит 1d6+2 HP",
+          "cooldownCurrent": 0,
+          "cooldownTotal": 3,
+          "effect": "Восстанавливает 1d6+2 HP"
+        }
+      ],
+      "passives": [
+        {
+          "id": "passive_1766862693856",
+          "name": "Устойчивость",
+          "description": "+2 к броне",
+          "effect": "armor +2"
+        }
+      ],
+      "sessionId": null,
+      "createdAt": "2025-12-27T19:11:33.856Z",
+      "lastUpdated": "2025-12-27T19:11:33.856Z"
+    },
+    {
+      "id": "1766862694578p9zfqk4p3",
+      "name": "Fikcs",
+      "gender": "male",
+      "history": "История персонажа ещё не написана.",
+      "avatar": "/images/avatars/male/warrior.png",
+      "avatarColor": "#4cc9f0",
+      "stats": {
+        "str": 10,
+        "dex": 10,
+        "con": 10,
+        "int": 10,
+        "wis": 10,
+        "cha": 10
+      },
+      "hp": 20,
+      "maxHp": 20,
+      "armor": 10,
+      "inventory": [
+        {
+          "id": "potion_health_1766862694578",
+          "name": "Зелье здоровья",
+          "description": "Восстанавливает 10 HP",
+          "isConsumable": true,
+          "effect": {
+            "hp": 10
+          },
+          "quantity": 2
+        },
+        {
+          "id": "potion_mana_1766862694578",
+          "name": "Зелье маны",
+          "description": "Восстанавливает ману",
+          "isConsumable": true,
+          "effect": {
+            "mana": 10
+          },
+          "quantity": 1
+        }
+      ],
+      "abilities": [
+        {
+          "id": "attack_1766862694578",
+          "name": "Мощный удар",
+          "description": "Наносит урон противнику",
+          "cooldownCurrent": 0,
+          "cooldownTotal": 2,
+          "effect": "Наносит 1d8+2 урона"
+        },
+        {
+          "id": "heal_1766862694578",
+          "name": "Лечение",
+          "description": "Лечит 1d6+2 HP",
+          "cooldownCurrent": 0,
+          "cooldownTotal": 3,
+          "effect": "Восстанавливает 1d6+2 HP"
+        }
+      ],
+      "passives": [
+        {
+          "id": "passive_1766862694578",
+          "name": "Устойчивость",
+          "description": "+2 к броне",
+          "effect": "armor +2"
+        }
+      ],
+      "sessionId": null,
+      "createdAt": "2025-12-27T19:11:34.578Z",
+      "lastUpdated": "2025-12-27T19:16:03.519Z"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_1766844751447_khi71k1f0",
+      "name": "Goblin",
+      "type": "enemy",
+      "difficulty": "medium",
+      "hp": 79,
+      "maxHp": 80,
+      "armor": 11,
+      "stats": {
+        "str": 10,
+        "dex": 14,
+        "con": 10,
+        "int": 13,
+        "wis": 11,
+        "cha": 13
+      },
+      "inventory": [],
+      "abilities": [],
+      "passives": [],
+      "effects": [],
+      "createdAt": "2025-12-27T14:12:31.447Z",
+      "description": "",
+      "lastUpdated": "2025-12-27T14:12:52.933Z"
+    }
+  ],
+  "logs": [
+    {
+      "timestamp": "2025-12-26T17:00:54.716Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:00:54.717Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:18:54.976Z",
+      "message": "Создан новый игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:18:54.977Z",
+      "message": "Обновлен существующий игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:19:03.306Z",
+      "message": "Игрок jsss выбрал персонажа Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:19:03.308Z",
+      "message": "Игрок jsss вошел в игру",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-26T17:19:03.369Z",
+      "message": "Игрок jsss вошел в игру",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-26T17:19:13.266Z",
+      "message": "Создан новый игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:19:13.268Z",
+      "message": "Обновлен существующий игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:52:55.512Z",
+      "message": "Обновлен существующий игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:52:55.515Z",
+      "message": "Обновлен существующий игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:53:02.989Z",
+      "message": "Админ удалил игрока Frixfr",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T17:53:05.214Z",
+      "message": "Админ удалил игрока Фикус",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T17:53:08.604Z",
+      "message": "Админ удалил игрока Бамбам",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T17:53:29.897Z",
+      "message": "Игрок Frixfr вошел в игру",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-26T17:53:40.182Z",
+      "message": "Создан новый игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:53:40.184Z",
+      "message": "Обновлен существующий игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:53:44.048Z",
+      "message": "Админ удалил игрока Игрок1",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T17:53:56.503Z",
+      "message": "Создан новый игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:53:56.505Z",
+      "message": "Обновлен существующий игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T17:54:00.667Z",
+      "message": "Админ удалил игрока Игрок1",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:02:12.336Z",
+      "message": "Создан новый игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:02:12.338Z",
+      "message": "Обновлен существующий игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:03:52.563Z",
+      "message": "Создан враг: Goblin (medium)",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:05:12.691Z",
+      "message": "Обновлен существующий игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:05:12.695Z",
+      "message": "Обновлен существующий игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:07:01.018Z",
+      "message": "Создан враг: Goblin2 (medium)",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:21:48.529Z",
+      "message": "Админ отключил игрока Frixfr",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:21:55.297Z",
+      "message": "Админ отключил игрока jsss",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:09.000Z",
+      "message": "Игрок Frixfr вошел в игру",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:19.032Z",
+      "message": "Игрок Frixfr использовал \"Мощный удар\" и нанёс 5 урона",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:23.123Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:23.124Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:24.044Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:24.044Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:26.450Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:26.451Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:30.250Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:30.251Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:31.244Z",
+      "message": "Игрок Frixfr использовал \"Лечение\" и восстановил 8 HP",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:34.483Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:34.483Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:37.515Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:37.516Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:40.101Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:40.101Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:41.506Z",
+      "message": "Игрок Frixfr использовал \"Мощный удар\" и нанёс 10 урона",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:42.689Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:42.689Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:45.893Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:22:45.893Z",
+      "message": "Завершен ход",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:23:00.040Z",
+      "message": "Админ обновил данные игрока Frixfr",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:23:02.482Z",
+      "message": "Игрок Frixfr использовал \"Зелье здоровья\" и восстановил 10 HP",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-26T18:23:05.542Z",
+      "message": "Игрок Frixfr использовал \"Зелье здоровья\" и восстановил 10 HP",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-26T18:23:24.758Z",
+      "message": "Админ отключил игрока Frixfr",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:23:27.764Z",
+      "message": "Игрок Frixfr вошел в игру",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-26T18:23:36.026Z",
+      "message": "Админ сохранил профили всех игроков (3)",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:23:52.765Z",
+      "message": "Админ обновил данные игрока jsss",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:26:03.839Z",
+      "message": "Админ изменил имя игрока с \"jsss\" на \"фыа\"",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:26:14.689Z",
+      "message": "Админ сохранил профили всех игроков (3)",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:27:23.385Z",
+      "message": "Игрок фыа отдохнул и восстановил 0 HP (1/2 отдыхов сегодня)",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:27:23.386Z",
+      "message": "Игрок Frixfr отдохнул и восстановил 10 HP (1/2 отдыхов сегодня)",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:27:29.033Z",
+      "message": "Админ уменьшил HP игрока Frixfr на 10",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:27:30.445Z",
+      "message": "Админ уменьшил HP игрока Frixfr на 10",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:27:31.937Z",
+      "message": "Админ обновил данные игрока Frixfr",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:27:35.689Z",
+      "message": "Игрок Frixfr отдохнул и восстановил 20 HP (2/2 отдыхов сегодня)",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:27:40.540Z",
+      "message": "Завершен день",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:27:40.540Z",
+      "message": "Завершен день",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-26T18:27:47.065Z",
+      "message": "Админ удалил сохранённый профиль игрока фыа",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:27:51.828Z",
+      "message": "Админ удалил сохранённый профиль игрока Frixfr",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:27:53.626Z",
+      "message": "Админ удалил сохранённый профиль игрока Игрок1",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-26T18:28:18.253Z",
+      "message": "Админ отключил игрока Frixfr",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:51:33.527Z",
+      "message": "Удален враг: Goblin",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:51:34.979Z",
+      "message": "Удален враг: Goblin2",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:53:20.057Z",
+      "message": "Админ сохранил профили всех игроков (3)",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:53:28.020Z",
+      "message": "Админ обновил данные игрока фыа",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:53:32.952Z",
+      "message": "Админ изменил имя игрока с \"фыа\" на \"gay\"",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:53:34.137Z",
+      "message": "Админ обновил данные игрока gay",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:54:16.569Z",
+      "message": "Админ удалил сохранённый профиль игрока фыа",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:54:18.591Z",
+      "message": "Админ удалил сохранённый профиль игрока Frixfr",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:54:21.686Z",
+      "message": "Админ удалил сохранённый профиль игрока Игрок1",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:54:28.057Z",
+      "message": "Создан враг: Goblin (medium)",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:55:32.733Z",
+      "message": "Удален враг: Goblin",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:55:40.957Z",
+      "message": "Создан враг: Goblin (medium)",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:55:54.333Z",
+      "message": "Удален враг: Goblin",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T13:55:58.243Z",
+      "message": "Админ удалил игрока Игрок1",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T14:12:31.449Z",
+      "message": "Создан враг: Goblin (medium)",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T14:12:52.935Z",
+      "message": "Админ обновил данные врага Goblin",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T14:14:54.057Z",
+      "message": "Админ изменил имя игрока с \"gay\" на \"фыа\"",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T14:14:55.280Z",
+      "message": "Админ обновил данные игрока фыа",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-27T19:11:33.856Z",
+      "message": "Создан новый игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-27T19:11:33.858Z",
+      "message": "Обновлен существующий игрок: Игрок1",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-27T19:11:34.578Z",
+      "message": "Создан новый игрок: Игрок2",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-27T19:11:34.584Z",
+      "message": "Обновлен существующий игрок: Игрок2",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-27T19:11:34.663Z",
+      "message": "Обновлен существующий игрок: Игрок2",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-27T19:11:34.665Z",
+      "message": "Обновлен существующий игрок: Игрок2",
+      "type": "system"
+    },
+    {
+      "timestamp": "2025-12-27T19:13:49.366Z",
+      "message": "Игрок Fikcs вошел в игру",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-27T19:16:03.520Z",
+      "message": "Админ отключил игрока Fikcs",
+      "type": "admin"
+    },
+    {
+      "timestamp": "2025-12-28T13:46:12.040Z",
+      "message": "Игрок Frixfr вошел в игру",
+      "type": "player"
+    },
+    {
+      "timestamp": "2025-12-28T13:48:00.999Z",
+      "message": "Админ отключил игрока Frixfr",
+      "type": "admin"
+    }
+  ],
+  "adminPassword": "dm123"
+}

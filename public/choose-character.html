@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор персонажа</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="choose-container">
+        <h1>🎭 Выберите персонажа</h1>
+        
+        <div id="charactersList" class="characters-grid">
+            <!-- Сюда будут загружены доступные персонажи -->
+        </div>
+        
+        <div class="choose-footer">
+            <button onclick="window.location.href='/'" class="back-btn">← Назад</button>
+            <div id="selectedInfo">
+                <p>Вы выбрали: <span id="selectedName"></span></p>
+                <button id="confirmBtn" class="confirm-btn">Подтвердить выбор</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let selectedCharacterId = null;
+        
+        // Загружаем доступных персонажей
+        async function loadAvailableCharacters() {
+            try {
+                const response = await fetch('/api/players/available');
+                const characters = await response.json();
+                
+                const container = document.getElementById('charactersList');
+                container.innerHTML = '';
+                
+                if (characters.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>Нет доступных персонажей</h3>
+                            <p>Администратор должен создать персонажей</p>
+                            <button onclick="window.location.href='/'">Вернуться</button>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                characters.forEach(character => {
+                    const card = document.createElement('div');
+                    card.className = 'character-card';
+                    card.setAttribute('data-id', character.id);
+                    card.innerHTML = `
+                        <div class="character-avatar" style="background-color: ${character.avatarColor || '#4cc9f0'}">
+                            ${character.name.charAt(0).toUpperCase()}
+                        </div>
+                        <h3>${character.name}</h3>
+                        <div class="character-info">
+                            <div>HP: ${character.hp}/${character.maxHp}</div>
+                            <div>Броня: ${character.armor}</div>
+                            <div>Уровень: 1</div>
+                        </div>
+                        <div class="character-stats">
+                            <span>STR: ${character.stats.str}</span>
+                            <span>DEX: ${character.stats.dex}</span>
+                            <span>CON: ${character.stats.con}</span>
+                        </div>
+                        <button class="select-btn" onclick="selectCharacter('${character.id}', '${character.name}')">
+                            Выбрать
+                        </button>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (error) {
+                console.error('Ошибка загрузки персонажей:', error);
+            }
+        }
+        
+        function selectCharacter(id, name) {
+            selectedCharacterId = id;
+            document.getElementById('selectedName').textContent = name;
+            document.getElementById('selectedInfo').style.display = 'block';
+            
+            // Прокрутка к кнопке подтверждения
+            document.getElementById('selectedInfo').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Подтверждение выбора
+        document.getElementById('confirmBtn').addEventListener('click', async () => {
+            if (!selectedCharacterId) return;
+            
+            const playerName = prompt('Введите имя для персонажа:', 'Игрок');
+            if (!playerName) return;
+            
+            const gender = prompt('Выберите пол (male/female):', 'male');
+            
+            try {
+                const response = await fetch('/api/player/select', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        characterId: selectedCharacterId,
+                        name: playerName,
+                        gender: gender
+                    })
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    localStorage.setItem('playerId', data.player.id);
+                    window.location.href = '/game';
+                } else {
+                    alert(data.error || 'Ошибка выбора персонажа');
+                }
+            } catch (error) {
+                console.error('Ошибка:', error);
+                alert('Ошибка соединения с сервером');
+            }
+        });
+        
+        // Загрузка при открытии страницы
+        window.addEventListener('DOMContentLoaded', loadAvailableCharacters);
+    </script>
+</body>
+</html>

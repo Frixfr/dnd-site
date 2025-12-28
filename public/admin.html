@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D&D Game - Панель Мастера</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="header-left">
+                <h1>🎲 Панель Мастера</h1>
+                <div class="admin-info">
+                    <div class="online-count">Игроков онлайн: <span id="onlineCount">0</span></div>
+                    <div class="total-count">Всего игроков: <span id="totalCount">0</span></div>
+                    <div class="enemies-count">Врагов: <span id="enemiesCount">0</span></div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="admin-controls">
+                    <button id="restBtn" class="control-btn">💤 Отдых</button>
+                    <button id="endTurnBtn" class="control-btn">⏭️ Конец хода</button>
+                    <button id="endDayBtn" class="control-btn">🌅 Конец дня</button>
+                    <button id="createEnemyBtn" class="control-btn" onclick="openCreateEnemyModal()">👹 Быстрый враг</button>
+                    <button id="createEnemyAdvancedBtn" class="control-btn" onclick="openCreateEnemyAdvancedModal()">👹 Расширенный враг</button>
+                    <button onclick="logout()" class="logout-btn">🚪 Выйти</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <section class="players-section">
+                <div class="section-header">
+                    <h2>👥 Игроки</h2>
+                    <div class="section-controls">
+                        <button id="addPlayerBtn" class="action-btn">➕ Добавить игрока</button>
+                        <div class="search-box">
+                            <input type="text" id="playerSearch" placeholder="Поиск игрока...">
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="playersList" class="players-grid">
+                    <!-- Карточки игроков будут здесь -->
+                </div>
+            </section>
+
+            <!-- Добавим новую секцию для врагов в main: -->
+            <section class="enemies-section">
+                <div class="section-header">
+                    <h2>👹 Враги</h2>
+                </div>
+                <div id="enemiesList" class="enemies-grid">
+                    <!-- Карточки врагов будут здесь -->
+                </div>
+            </section>
+
+            <!-- Добавим новую секцию для сохранения в main: -->
+            <section class="profiles-section">
+                <div class="section-header">
+                    <h2>💾 Сохранённые профили</h2>
+                    <div class="section-controls">
+                        <button id="refreshProfilesBtn" class="action-btn">🔄 Обновить</button>
+                        <button id="backupAllBtn" class="action-btn" style="background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);">
+                            💾 Сохранить всех
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="profilesList" class="profiles-grid">
+                    <!-- Список сохранённых профилей будет здесь -->
+                </div>
+            </section>
+
+            <section class="logs-section">
+                <div class="section-header">
+                    <h2>📜 Журнал событий</h2>
+                    <div class="log-filters">
+                        <button class="filter-btn active" data-filter="all">Все</button>
+                        <button class="filter-btn" data-filter="system">Система</button>
+                        <button class="filter-btn" data-filter="admin">Админ</button>
+                        <button class="filter-btn" data-filter="player">Игроки</button>
+                        <button id="clearLogsBtn" class="clear-btn">🗑️ Очистить</button>
+                    </div>
+                </div>
+                <div id="logsList" class="logs-container">
+                    <!-- Логи будут здесь -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Модальное окно для просмотра/редактирования игрока -->
+        <div id="playerModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalPlayerName">Игрок</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-tabs">
+                        <button class="modal-tab active" data-tab="info">📋 Информация</button>
+                        <button class="modal-tab" data-tab="inventory">🎒 Инвентарь</button>
+                        <button class="modal-tab" data-tab="abilities">⚡ Способности</button>
+                        <button class="modal-tab" data-tab="passives">🛡️ Пассивки</button>
+                        <button class="modal-tab" data-tab="history">📖 История</button>
+                    </div>
+                    
+                    <div class="modal-tab-content">
+                        <!-- Вкладка информации -->                        
+                        <div id="tab-info" class="tab-pane active">
+                            <div class="player-modal-info">
+                                <div class="info-row">
+                                    <div class="info-label">ID:</div>
+                                    <div class="info-value">
+                                        <div class="id-display">
+                                            <span id="modalPlayerId">---</span>
+                                            <button onclick="copyPlayerId()" class="copy-btn" title="Скопировать ID">📋</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-row">
+                                    <div class="info-label">Имя:</div>
+                                    <div class="info-value">
+                                        <div class="name-edit">
+                                            <input type="text" id="modalPlayerNameInput" class="name-input">
+                                            <button onclick="savePlayerName()" class="save-small-btn">💾</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-row">
+                                    <div class="info-label">Пол:</div>
+                                    <div class="info-value">
+                                        <div class="gender-select">
+                                            <label>
+                                                <input type="radio" name="modalPlayerGender" value="male" id="genderMale">
+                                                <span>♂ Мужской</span>
+                                            </label>
+                                            <label>
+                                                <input type="radio" name="modalPlayerGender" value="female" id="genderFemale">
+                                                <span>♀ Женский</span>
+                                            </label>
+                                            <button onclick="savePlayerGender()" class="save-small-btn">💾</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-row">
+                                    <div class="info-label">Цвет аватарки:</div>
+                                    <div class="info-value">
+                                        <div class="color-picker">
+                                            <input type="color" id="avatarColorPicker" value="#4cc9f0">
+                                            <button onclick="saveAvatarColor()" class="save-small-btn">💾</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-row">
+                                    <div class="info-label">Статус:</div>
+                                    <div class="info-value">
+                                        <span id="modalPlayerStatus" class="status-offline">Не в сети</span>
+                                        <span class="connection-info" id="connectionInfo"></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-row">
+                                    <div class="info-label">Создан:</div>
+                                    <div class="info-value" id="modalPlayerCreated">---</div>
+                                </div>
+                                
+                                <div class="info-row">
+                                    <div class="info-label">Здоровье:</div>
+                                    <div class="info-value">
+                                        <div class="hp-control">
+                                            <button class="hp-btn minus" data-change="-10">-10</button>
+                                            <button class="hp-btn minus" data-change="-5">-5</button>
+                                            <button class="hp-btn minus" data-change="-1">-1</button>
+                                            <input type="number" id="modalPlayerHP" min="0" max="999" class="hp-input">
+                                            <span>/</span>
+                                            <input type="number" id="modalPlayerMaxHP" min="1" max="999" class="hp-input">
+                                            <button class="hp-btn plus" data-change="1">+1</button>
+                                            <button class="hp-btn plus" data-change="5">+5</button>
+                                            <button class="hp-btn plus" data-change="10">+10</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-row">
+                                    <div class="info-label">Броня:</div>
+                                    <div class="info-value">
+                                        <div class="armor-control">
+                                            <button class="armor-btn minus" onclick="changeArmor(-1)">-1</button>
+                                            <input type="number" id="modalPlayerArmor" min="0" max="99" class="stat-input">
+                                            <button class="armor-btn plus" onclick="changeArmor(1)">+1</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="modal-subtitle">Характеристики</h3>
+                            <div class="stats-grid">
+                                <div class="stat-control">
+                                    <label>Сила (STR)</label>
+                                    <div class="stat-input-group">
+                                        <button class="stat-btn minus" data-stat="str">-</button>
+                                        <input type="number" id="modalStatStr" min="1" max="30" class="stat-input">
+                                        <button class="stat-btn plus" data-stat="str">+</button>
+                                    </div>
+                                </div>
+                                <div class="stat-control">
+                                    <label>Ловкость (DEX)</label>
+                                    <div class="stat-input-group">
+                                        <button class="stat-btn minus" data-stat="dex">-</button>
+                                        <input type="number" id="modalStatDex" min="1" max="30" class="stat-input">
+                                        <button class="stat-btn plus" data-stat="dex">+</button>
+                                    </div>
+                                </div>
+                                <div class="stat-control">
+                                    <label>Телосложение (CON)</label>
+                                    <div class="stat-input-group">
+                                        <button class="stat-btn minus" data-stat="con">-</button>
+                                        <input type="number" id="modalStatCon" min="1" max="30" class="stat-input">
+                                        <button class="stat-btn plus" data-stat="con">+</button>
+                                    </div>
+                                </div>
+                                <div class="stat-control">
+                                    <label>Интеллект (INT)</label>
+                                    <div class="stat-input-group">
+                                        <button class="stat-btn minus" data-stat="int">-</button>
+                                        <input type="number" id="modalStatInt" min="1" max="30" class="stat-input">
+                                        <button class="stat-btn plus" data-stat="int">+</button>
+                                    </div>
+                                </div>
+                                <div class="stat-control">
+                                    <label>Мудрость (WIS)</label>
+                                    <div class="stat-input-group">
+                                        <button class="stat-btn minus" data-stat="wis">-</button>
+                                        <input type="number" id="modalStatWis" min="1" max="30" class="stat-input">
+                                        <button class="stat-btn plus" data-stat="wis">+</button>
+                                    </div>
+                                </div>
+                                <div class="stat-control">
+                                    <label>Харизма (CHA)</label>
+                                    <div class="stat-input-group">
+                                        <button class="stat-btn minus" data-stat="cha">-</button>
+                                        <input type="number" id="modalStatCha" min="1" max="30" class="stat-input">
+                                        <button class="stat-btn plus" data-stat="cha">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bulk-stats-control">
+                                <h4>Массовое редактирование:</h4>
+                                <div class="bulk-inputs">
+                                    <input type="number" id="bulkStatValue" min="1" max="30" value="10" placeholder="Значение">
+                                    <button onclick="setAllStats()" class="bulk-btn">Установить все</button>
+                                    <button onclick="randomizeStats()" class="bulk-btn random">🎲 Случайные</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Вкладка врагов --> 
+                        <div id="tab-enemies" class="tab-pane">
+                            <div class="tab-header">
+                                <h3>Враги</h3>
+                                <button onclick="openCreateEnemyModal()" class="small-btn">➕ Создать врага</button>
+                            </div>
+                            <div id="modalEnemiesList" class="modal-list enemy-edit-grid">
+                                <!-- Список врагов будет здесь -->
+                            </div>
+                        </div>
+                        
+                        <!-- Вкладка инвентаря -->
+                        <div id="tab-inventory" class="tab-pane">
+                            <div class="tab-header">
+                                <h3>Инвентарь игрока</h3>
+                                <button id="addItemBtn" class="small-btn">➕ Добавить предмет</button>
+                            </div>
+                            <div id="modalInventoryList" class="modal-list">
+                                <!-- Предметы будут здесь -->
+                            </div>
+                        </div>
+                        
+                        <!-- Вкладка способностей -->
+                        <div id="tab-abilities" class="tab-pane">
+                            <div class="tab-header">
+                                <h3>Способности игрока</h3>
+                                <button id="addAbilityBtn" class="small-btn">➕ Добавить способность</button>
+                            </div>
+                            <div id="modalAbilitiesList" class="modal-list">
+                                <!-- Способности будут здесь -->
+                            </div>
+                        </div>
+                        
+                        <!-- Вкладка пассивок -->
+                        <div id="tab-passives" class="tab-pane">
+                            <div class="tab-header">
+                                <h3>Пассивные способности</h3>
+                                <button id="addPassiveBtn" class="small-btn">➕ Добавить пассивку</button>
+                            </div>
+                            <div id="modalPassivesList" class="modal-list">
+                                <!-- Пассивки будут здесь -->
+                            </div>
+                        </div>
+
+                        <!-- Вкладка истории -->
+                        <div id="tab-history" class="tab-pane">
+                            <div class="tab-header">
+                                <h3>История персонажа</h3>
+                                <div class="history-info">
+                                    <small>Текст может содержать HTML теги и разметку</small>
+                                </div>
+                            </div>
+                            <div class="history-editor">
+                                <textarea id="modalPlayerHistory" class="history-textarea" 
+                                        placeholder="Напишите историю персонажа..."></textarea>
+                                <div class="editor-controls">
+                                    <button onclick="savePlayerHistory()" class="save-btn">💾 Сохранить историю</button>
+                                    <button onclick="formatHistoryText()" class="format-btn">✨ Форматировать</button>
+                                </div>
+                                <div class="formatting-help">
+                                    <small>Используйте **жирный текст**, *курсив*, и новые строки для абзацев</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="savePlayerBtn" class="save-btn">💾 Сохранить изменения</button>
+                    <button id="deletePlayerBtn" class="delete-btn">🗑️ Удалить игрока</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для добавления предмета/способности -->
+        <div id="addItemModal" class="modal small-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="addModalTitle">Добавить предмет</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="addItemForm" class="modal-form">
+                        <input type="hidden" id="addModalType" value="">
+                        <input type="hidden" id="addModalPlayerId" value="">
+                        
+                        <div class="form-group">
+                            <label for="itemName">Название:</label>
+                            <input type="text" id="itemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemDescription">Описание:</label>
+                            <textarea id="itemDescription" rows="3"></textarea>
+                        </div>
+                        
+                        <!-- Добавляем секцию для эффектов -->
+                        <div id="effectsSection">
+                            <h3>Эффекты:</h3>
+                            <div id="effectsList">
+                                <!-- Эффекты будут добавляться динамически -->
+                            </div>
+                            <button type="button" id="addEffectBtn" class="small-btn">➕ Добавить эффект</button>
+                        </div>
+                        
+                        <div class="form-group" id="itemQuantityGroup">
+                            <label for="itemQuantity">Количество:</label>
+                            <input type="number" id="itemQuantity" min="1" value="1">
+                        </div>
+                        <div class="form-group" id="cooldownGroup">
+                            <label for="abilityCooldown">КД (ходов):</label>
+                            <input type="number" id="abilityCooldown" min="0" value="0">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" form="addItemForm" class="save-btn">Добавить</button>
+                    <button type="button" class="cancel-btn" onclick="closeAddItemModal()">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для расширенного создания врага -->
+        <div id="createEnemyAdvancedModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Создать врага (расширенный режим)</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="createEnemyAdvancedForm" class="modal-form">
+                        <div class="form-group">
+                            <label for="enemyAdvancedName">Имя врага:</label>
+                            <input type="text" id="enemyAdvancedName" placeholder="Введите имя врага" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="enemyAdvancedDifficulty">Сложность:</label>
+                            <select id="enemyAdvancedDifficulty" onchange="updateEnemyAdvancedStats()">
+                                <option value="custom">Ручная настройка</option>
+                                <option value="easy">Легкий</option>
+                                <option value="medium" selected>Средний</option>
+                                <option value="hard">Сложный</option>
+                                <option value="boss">Босс</option>
+                            </select>
+                        </div>
+                        
+                        <h3>Здоровье</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="enemyAdvancedHP">Текущее HP:</label>
+                                <input type="number" id="enemyAdvancedHP" min="1" value="50" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="enemyAdvancedMaxHP">Макс. HP:</label>
+                                <input type="number" id="enemyAdvancedMaxHP" min="1" value="50" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="enemyAdvancedArmor">Броня:</label>
+                            <input type="number" id="enemyAdvancedArmor" min="0" value="10" required>
+                        </div>
+                        
+                        <h3>Характеристики</h3>
+                        <div class="stats-grid">
+                            <div class="stat-control">
+                                <label>Сила (STR)</label>
+                                <input type="number" id="enemyAdvancedStr" min="1" max="30" value="10">
+                            </div>
+                            <div class="stat-control">
+                                <label>Ловкость (DEX)</label>
+                                <input type="number" id="enemyAdvancedDex" min="1" max="30" value="10">
+                            </div>
+                            <div class="stat-control">
+                                <label>Телосложение (CON)</label>
+                                <input type="number" id="enemyAdvancedCon" min="1" max="30" value="10">
+                            </div>
+                            <div class="stat-control">
+                                <label>Интеллект (INT)</label>
+                                <input type="number" id="enemyAdvancedInt" min="1" max="30" value="10">
+                            </div>
+                            <div class="stat-control">
+                                <label>Мудрость (WIS)</label>
+                                <input type="number" id="enemyAdvancedWis" min="1" max="30" value="10">
+                            </div>
+                            <div class="stat-control">
+                                <label>Харизма (CHA)</label>
+                                <input type="number" id="enemyAdvancedCha" min="1" max="30" value="10">
+                            </div>
+                        </div>
+                        
+                        <h3>Прочие параметры</h3>
+                        <div class="form-group">
+                            <label for="enemyAdvancedDescription">Описание:</label>
+                            <textarea id="enemyAdvancedDescription" rows="3" placeholder="Описание врага..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="createEnemyAdvancedSubmit" class="save-btn">Создать врага</button>
+                    <button type="button" class="cancel-btn" onclick="document.getElementById('createEnemyAdvancedModal').classList.remove('active')">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно для создания врага: -->
+        <div id="createEnemyModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Создать врага</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="createEnemyForm" class="modal-form">
+                        <div class="form-group">
+                            <label for="enemyName">Имя врага:</label>
+                            <input type="text" id="enemyName" placeholder="Введите имя врага" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="enemyDifficulty">Сложность:</label>
+                            <select id="enemyDifficulty" required>
+                                <option value="easy">Легкий</option>
+                                <option value="medium" selected>Средний</option>
+                                <option value="hard">Сложный</option>
+                                <option value="boss">Босс</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="createEnemySubmit" class="save-btn">Создать</button>
+                    <button type="button" class="cancel-btn" onclick="document.getElementById('createEnemyModal').classList.remove('active')">Отмена</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модального окно для добавления эффектов -->
+        <div id="addEffectModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Добавить эффект</h2>
+                    <button class="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="addEffectForm" class="modal-form">
+                        <div class="form-group">
+                            <label for="effectName">Название эффекта:</label>
+                            <input type="text" id="effectName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="effectDescription">Описание:</label>
+                            <textarea id="effectDescription" rows="2"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="effectTarget">Цель:</label>
+                                <select id="effectTarget" required>
+                                    <option value="hp">Здоровье (HP)</option>
+                                    <option value="maxHp">Макс. здоровье</option>
+                                    <option value="armor">Броня</option>
+                                    <option value="str">Сила (STR)</option>
+                                    <option value="dex">Ловкость (DEX)</option>
+                                    <option value="con">Телосложение (CON)</option>
+                                    <option value="int">Интеллект (INT)</option>
+                                    <option value="wis">Мудрость (WIS)</option>
+                                    <option value="cha">Харизма (CHA)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="effectValue">Значение:</label>
+                                <input type="number" id="effectValue" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="effectDuration">Длительность (ходов, 0 = постоянно):</label>
+                            <input type="number" id="effectDuration" min="0" value="3">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="saveEffectBtn" class="save-btn">Добавить эффект</button>
+                    <button type="button" class="cancel-btn" onclick="closeEffectModal()">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
