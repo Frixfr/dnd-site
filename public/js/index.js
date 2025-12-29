@@ -1,4 +1,4 @@
-// const socket = io();
+const socket = io();
 
 // Глобальные переменные для процесса входа
 let currentLoginData = null;
