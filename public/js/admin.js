@@ -13,6 +13,7 @@ let selectedPlayersForRest = new Set();
 if (!localStorage.getItem('isAdmin')) {
     window.location.href = '/';
 } else {
+    socket.emit('pageInfo', 'admin');
     socket.emit('adminAuth');
 }
 

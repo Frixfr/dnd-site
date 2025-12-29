@@ -1,18 +1,30 @@
 const express = require('express');
-const http = require('http');
 const socketIo = require('socket.io');
-const path = require('path');
 const fs = require('fs').promises;
+const path = require('path');
+const http = require('http');
 
 const app = express();
 const server = http.createServer(app);
 const io = socketIo(server);
 
-// Middleware для логгирования запросов
+const DATA_PATH = path.join(__dirname, 'data/players.json');
+const PLAYERS_FILE = path.join(DATA_PATH, 'players.json');
+const PROFILES_FILE = path.join(DATA_PATH, 'saved_profiles.json');
+const PUBLIC_PATH = path.join(__dirname, '../public'); // ← ВАЖНО: объявить ДО использования!
+
+// Middleware для парсинга JSON
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Middleware для статических файлов (теперь PUBLIC_PATH определена)
+app.use(express.static(PUBLIC_PATH));
+
+// Middleware для логирования запросов (опционально)
 app.use((req, res, next) => {
     console.log(`${new Date().toISOString()} ${req.method} ${req.url}`);
     if (req.method === 'POST' || req.method === 'PUT') {
-        console.log('Тело запроса:', req.body);
+        console.log('Body:', req.body);
     }
     next();
 });
@@ -587,10 +599,6 @@ function quickChangeHP(playerId, amount) {
     return null;
 }
 
-// Пути
-const DATA_PATH = path.join(__dirname, 'data/players.json');
-const PUBLIC_PATH = path.join(__dirname, '../public');
-
 // ========== СИСТЕМА СОХРАНЕНИЯ ==========
 
 // Путь для сохранения профилей игроков
@@ -767,6 +775,15 @@ app.post('/api/admin/player/:id/save', async (req, res) => {
 
 // API: Восстановление профиля (только для админа)
 app.post('/api/admin/profile/restore', async (req, res) => {
+    const { profileId } = req.body;
+            
+    if (!profileId) {
+        return res.status(400).json({ 
+            success: false, 
+            error: 'Не указан ID профиля' 
+        });
+    }
+
     try {
         // Проверяем тело запроса
         if (!req.body || Object.keys(req.body).length === 0) {
@@ -776,11 +793,7 @@ app.post('/api/admin/profile/restore', async (req, res) => {
         
         console.log('Тело запроса восстановления профиля:', JSON.stringify(req.body));
         
-        const { profileId } = req.body;
         
-        if (!profileId) {
-            return res.status(400).json({ success: false, error: 'Не указан ID профиля' });
-        }
         
         const profiles = await loadSavedProfiles();
         const profile = profiles[profileId];
@@ -997,6 +1010,17 @@ app.post('/api/enemy/create/advanced', async (req, res) => {
 
 // API: Нанесение урона врагу
 app.post('/api/enemy/:id/damage', async (req, res) => {
+    const { id } = req.params;
+    const { damage } = req.body;
+        
+    // Проверка наличия данных
+    if (!damage || isNaN(damage)) {
+        return res.status(400).json({ 
+            success: false, 
+            error: 'Некорректное значение урона' 
+        });
+    }
+
     try {
         // Проверяем тело запроса
         if (!req.body || Object.keys(req.body).length === 0) {
@@ -1005,14 +1029,7 @@ app.post('/api/enemy/:id/damage', async (req, res) => {
         }
         
         console.log('Тело запроса нанесения урона:', JSON.stringify(req.body));
-        
-        const { id } = req.params;
-        const { damage } = req.body;
-        
-        if (!damage) {
-            return res.status(400).json({ success: false, error: 'Не указан урон' });
-        }
-        
+                        
         if (!playersData.enemies) playersData.enemies = [];
         
         const enemyIndex = playersData.enemies.findIndex(e => e.id === id);
@@ -1055,10 +1072,6 @@ app.post('/api/enemy/:id/damage', async (req, res) => {
 // Сохраняем оригинальную функцию saveData
 const originalSaveData = saveData;
 
-// Middleware
-app.use(express.static(PUBLIC_PATH));
-app.use(express.json());
-
 // Инициализация данных
 async function initData() {
     await loadData();
@@ -1085,12 +1098,29 @@ app.get('/api/players', async (req, res) => {
 
 // API: Аутентификация админа
 app.post('/api/admin/login', (req, res) => {
+    console.log('Admin login attempt:', req.body);
     const { password } = req.body;
     
-    if (password === playersData.adminPassword) {
-        res.json({ success: true });
+    if (!password) {
+        return res.status(400).json({ 
+            success: false, 
+            error: 'Пароль не указан' 
+        });
+    }
+    
+    // Загружаем данные для проверки пароля
+    const data = require('./data/player.json');
+    
+    if (password === data.adminPassword) {
+        return res.json({ 
+            success: true, 
+            message: 'Аутентификация успешна' 
+        });
     } else {
-        res.status(401).json({ success: false, error: 'Неверный пароль' });
+        return res.status(401).json({ 
+            success: false, 
+            error: 'Неверный пароль' 
+        });
     }
 });
 
@@ -2166,9 +2196,16 @@ const quickReconnects = new Set();
 // WebSocket соединение
 io.on('connection', (socket) => {
     console.log('Новое подключение:', socket.id);
+
+    // Проверяем, с какой страницы пришло подключение
+    socket.on('pageInfo', (page) => {
+        socket.page = page; // Сохраняем информацию о странице
+        console.log(`Клиент ${socket.id} подключился со страницы: ${page}`);
+    });
     
     // Событие: игрок авторизовался (только с игровой страницы)
     socket.on('playerAuth', (playerId) => {
+        if (socket.page !== 'game') return; // Проверка страницы
         const player = playersData.players.find(p => p.id === playerId);
         if (player) {
             // Проверяем, было ли это быстрое переподключение
@@ -2200,35 +2237,28 @@ io.on('connection', (socket) => {
 
     // Событие: админ авторизовался (только с админской страницы)
     socket.on('adminAuth', () => {
+        if (socket.page !== 'admin') return; // Проверка страницы
+        socket.isAdmin = true;
         console.log('Админ подключился:', socket.id);
     });
     
     socket.on('disconnect', () => {
-        console.log('Отключился:', socket.id);
+        console.log('Отключение:', socket.id, 'Page:', socket.page);
         
-        // Находим игрока по sessionId
-        const player = playersData.players.find(p => p.sessionId === socket.id);
-        if (player) {
-            // Помечаем для возможного быстрого переподключения
-            quickReconnects.add(player.id);
-            
-            // Сбрасываем sessionId сразу
-            player.sessionId = null;
-            
-            // Устанавливаем таймер для логирования выхода
-            setTimeout(() => {
-                // Проверяем, не переподключился ли игрок за это время
-                if (!quickReconnects.has(player.id)) {
-                    addLog(`Игрок ${player.name} вышел из игры`, 'player');
-                    io.emit('playersUpdate', playersData.players);
-                    io.emit('logsUpdate', playersData.logs);
-                }
-            }, 1000);
-            
-            // Удаляем из quickReconnects через 5 секунд
-            setTimeout(() => {
-                quickReconnects.delete(player.id);
-            }, 5000);
+        // 👇 ОБРАБАТЫВАЕМ ТОЛЬКО ИГРОКОВ И АДМИНОВ
+        if (socket.playerId && socket.page === 'game') {
+            const player = players.find(p => p.id === socket.playerId);
+            if (player) {
+                player.sessionId = null;
+                saveData();
+                io.emit('playersUpdate', players);
+                addLog(`Игрок ${player.name} отключился`, 'system');
+                console.log(`Игрок ${player.name} отключился`);
+            }
+        }
+        
+        if (socket.isAdmin && socket.page === 'admin') {
+            console.log('Админ отключился');
         }
     });
 });

@@ -182,7 +182,8 @@ function showCharacterSelection(availablePlayers, message) {
     }
     
     // Показываем модальное окно
-    modal.style.display = 'flex';
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Блокируем прокрутку страницы
 }
 
 // Выбор карточки
@@ -222,13 +223,26 @@ async function selectCharacter(characterId) {
 
 // Закрытие модального окна
 document.getElementById('closeSelection').addEventListener('click', () => {
-    document.getElementById('selectionModal').style.display = 'none';
+    const modal = document.getElementById('selectionModal');
+    modal.classList.remove('active');
+    document.body.style.overflow = ''; // Разблокируем прокрутку
     currentLoginData = null;
 });
 
 document.getElementById('cancelSelection').addEventListener('click', () => {
-    document.getElementById('selectionModal').style.display = 'none';
+    const modal = document.getElementById('selectionModal');
+    modal.classList.remove('active');
+    document.body.style.overflow = ''; // Разблокируем прокрутку
     currentLoginData = null;
+});
+
+// Закрытие при клике на фон
+document.getElementById('selectionModal').addEventListener('click', (e) => {
+    if (e.target.id === 'selectionModal') {
+        e.target.classList.remove('active');
+        document.body.style.overflow = '';
+        currentLoginData = null;
+    }
 });
 
 // Форма входа админа

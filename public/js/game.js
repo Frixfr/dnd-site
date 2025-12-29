@@ -22,6 +22,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     setupTabs();
     
     // Устанавливаем WebSocket соединение
+    socket.emit('pageInfo', 'game');
     socket.emit('playerAuth', playerId);
     
     // Слушаем обновления от сервера с задержкой
